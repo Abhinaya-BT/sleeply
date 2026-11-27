@@ -5,6 +5,7 @@ Django settings for sleeply project.
 
 import os
 from pathlib import Path
+import dj_database_url
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -13,29 +14,19 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.environ.get(
     "SECRET_KEY",
-    "django-insecure-local-development-only-change-before-deployment"
+    "django-insecure-local-development-only"
 )
 
 DEBUG = os.environ.get("DEBUG", "True").lower() == "true"
 
 ALLOWED_HOSTS = [
-    "localhost",
-    "127.0.0.1",
+    host.strip()
+    for host in os.environ.get(
+        "ALLOWED_HOSTS",
+        "127.0.0.1,localhost"
+    ).split(",")
+    if host.strip()
 ]
-
-render_hostname = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
-
-if render_hostname:
-    ALLOWED_HOSTS.append(render_hostname)
-
-extra_hosts = os.environ.get("ALLOWED_HOSTS", "")
-
-if extra_hosts:
-    ALLOWED_HOSTS.extend(
-        host.strip()
-        for host in extra_hosts.split(",")
-        if host.strip()
-    )
 
 
 # APPLICATIONS
@@ -95,10 +86,11 @@ WSGI_APPLICATION = "sleeply.wsgi.application"
 # DATABASE
 
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-    }
+    "default": dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        conn_max_age=600,
+        ssl_require=not DEBUG,
+    )
 }
 
 
@@ -136,7 +128,7 @@ USE_TZ = True
 
 # STATIC FILES
 
-STATIC_URL = "/static/"
+STATIC_URL = "static/"
 
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
@@ -160,29 +152,6 @@ MEDIA_ROOT = BASE_DIR / "media"
 # EMAIL
 
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
-
-
-# SECURITY FOR HOSTED WEBSITE
-
-CSRF_TRUSTED_ORIGINS = []
-
-if render_hostname:
-    CSRF_TRUSTED_ORIGINS.append(
-        f"https://{render_hostname}"
-    )
-
-SECURE_PROXY_SSL_HEADER = (
-    "HTTP_X_FORWARDED_PROTO",
-    "https"
-)
-
-SECURE_SSL_REDIRECT = (
-    os.environ.get("SECURE_SSL_REDIRECT", "False").lower() == "true"
-)
-
-SESSION_COOKIE_SECURE = not DEBUG
-
-CSRF_COOKIE_SECURE = not DEBUG
 
 
 # DEFAULT PRIMARY KEY
