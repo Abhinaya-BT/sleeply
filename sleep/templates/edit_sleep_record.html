@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit My Sleep Record | Sleeply</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f4f1ff;
+            color: #292344;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 40px auto;
+        }
+
+        .panel {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px #29234412;
+        }
+
+        h1 {
+            color: #5b3cc4;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ded7f4;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button, .back {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #5b3cc4;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .back {
+            background: #eee8ff;
+            color: #49328f;
+            margin-left: 8px;
+        }
+
+        .message {
+            padding: 12px;
+            background: #e8f8ed;
+            color: #216e39;
+            border-radius: 8px;
+        }
+
+        .errorlist {
+            color: #b42345;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <div class="panel">
+        <h1>Edit My Sleep Record</h1>
+
+        <p>Update your sleep information below.</p>
+
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">Save Changes</button>
+
+            <a class="back" href="{% url 'sleep_records' %}">
+                Cancel
+            </a>
+        </form>
+    </div>
+</div>
+</body>
+</html>

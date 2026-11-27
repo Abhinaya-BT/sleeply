@@ -1,0 +1,246 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% load static %}
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sleeply — Insights</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+
+    <a href="{% url 'dashboard' %}"
+       class="logo">
+
+        <div class="logo-icon">☾</div>
+
+        <span class="logo-text">
+            sleeply
+        </span>
+
+    </a>
+
+
+    <nav class="nav">
+
+        <a href="{% url 'dashboard' %}">
+            ⌂ <span>Dashboard</span>
+        </a>
+
+        <a href="{% url 'tracking' %}">
+            ◉ <span>Sleep Tracking</span>
+        </a>
+
+        <a href="{% url 'history' %}">
+            ◷ <span>Sleep History</span>
+        </a>
+
+        <a href="{% url 'insights' %}"
+           class="active">
+
+            ✦ <span>Insights</span>
+
+        </a>
+
+        <a href="{% url 'tips' %}"?>
+            ☀ <span>Sleep Tips</span>
+        </a>
+
+        <a href="{% url 'profile' %}">
+            ⚙ <span>Profile</span>
+        </a>
+
+    </nav>
+
+</aside>
+
+
+<main class="main">
+
+
+<header class="topbar">
+
+    <div>
+
+        <h1>
+            Sleep Insights
+        </h1>
+
+        <div class="subtitle">
+            Patterns found from your collected sleep data.
+        </div>
+
+    </div>
+
+</header>
+
+
+<section class="card hero">
+
+    <h2>
+        Your sleep pattern is becoming more consistent.
+    </h2>
+
+    <p>
+
+        Over the last 7 nights, your average sleep
+        duration increased while your bedtime varied
+        less. Keep monitoring the pattern over the
+        next few weeks.
+
+    </p>
+
+</section>
+
+
+<section class="grid three section">
+
+
+<div class="card">
+
+    <div class="tip-icon">
+        📊
+    </div>
+
+    <h2>
+        Duration Trend
+    </h2>
+
+    <p class="muted">
+
+        Average sleep increased from
+        6h 52m to 7h 18m.
+
+    </p>
+
+</div>
+
+
+<div class="card">
+
+    <div class="tip-icon">
+        🕰
+    </div>
+
+    <h2>
+        Consistency
+    </h2>
+
+    <p class="muted">
+
+        Your bedtime is within a similar
+        range on most nights.
+
+    </p>
+
+</div>
+
+
+<div class="card">
+
+    <div class="tip-icon">
+        ☕
+    </div>
+
+    <h2>
+        Lifestyle Pattern
+    </h2>
+
+    <p class="muted">
+
+        Lifestyle check-ins can be compared
+        with your sleep records.
+
+    </p>
+
+</div>
+
+
+</section>
+
+
+<section class="card section">
+
+    <h2>
+        Personalized Recommendations
+    </h2>
+
+
+    <div class="list">
+
+
+        <div class="list-item">
+
+            <strong>
+                🌙 Keep a regular bedtime
+            </strong>
+
+            <p class="muted">
+
+                Your recent data suggests
+                consistency is improving.
+
+            </p>
+
+        </div>
+
+
+        <div class="list-item">
+
+            <strong>
+                📵 Review evening screen time
+            </strong>
+
+            <p class="muted">
+
+                Add lifestyle check-ins to help
+                Sleeply identify relationships
+                between habits and sleep.
+
+            </p>
+
+        </div>
+
+
+        <div class="list-item">
+
+            <strong>
+                ☀ Protect your wake-up routine
+            </strong>
+
+            <p class="muted">
+
+                Your wake-up time has remained
+                relatively stable this week.
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+</main>
+
+</div>
+{% load static %}
+<script src="{% static 'sleep/sleep.js' %}"></script>
+</body>
+
+</html>

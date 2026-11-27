@@ -1,0 +1,730 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleeply | User Records</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f4f1ff;
+            color: #292344;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 24px;
+        }
+
+        h1, h2 {
+            color: #5b3cc4;
+        }
+
+        .panel {
+            background: white;
+            padding: 26px;
+            margin-bottom: 26px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px #29234412;
+        }
+
+        .subtitle {
+            color: #77718f;
+            line-height: 1.6;
+        }
+
+        .back, .logout {
+            display: inline-block;
+            padding: 11px 16px;
+            border-radius: 9px;
+            background: #eee8ff;
+            color: #49328f;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .logout {
+            background: #5b3cc4;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .field {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ded7f4;
+            border-radius: 9px;
+            font-size: 15px;
+            background: white;
+            color: #292344;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .primary-btn {
+            padding: 13px 20px;
+            border: none;
+            border-radius: 9px;
+            background: #5b3cc4;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .primary-btn:hover {
+            background: #4930a5;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+            margin-top: 22px;
+        }
+
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid #eee8fa;
+            text-align: left;
+        }
+
+        th {
+            background: #eee8ff;
+            color: #49328f;
+        }
+
+        .username {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: #eee8ff;
+            color: #49328f;
+        }
+
+        .edit-btn, .delete-btn {
+            display: inline-block;
+            padding: 9px 13px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .edit-btn {
+            background: #eee8ff;
+            color: #49328f;
+        }
+
+        .delete-btn {
+            background: #ffe6eb;
+            color: #b42345;
+        }
+
+        .delete-form {
+            display: inline;
+            margin-left: 5px;
+        }
+
+        .message {
+            padding: 13px 16px;
+            margin-bottom: 12px;
+            border-radius: 9px;
+            background: #e8f8ed;
+            color: #216e39;
+        }
+
+        .error-message {
+            background: #ffe8ec;
+            color: #a51d39;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #77718f;
+        }
+
+        /* PAGINATION */
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee8fa;
+        }
+
+        .pagination a,
+        .pagination span {
+            display: inline-block;
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .pagination a {
+            background: #6746d3;
+            color: white;
+        }
+
+        .pagination a:hover {
+            background: #4930a5;
+        }
+
+        .pagination .current {
+            background: #eee8ff;
+            color: #5b3cc4;
+            font-weight: bold;
+        }
+
+        .pagination-info {
+            text-align: center;
+            color: #77718f;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        /* FLOATING CONFIRMATION BOX */
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            padding: 20px;
+            align-items: center;
+            justify-content: center;
+            background: rgba(24, 18, 48, 0.48);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .confirm-box {
+            width: 100%;
+            max-width: 430px;
+            padding: 30px;
+            border-radius: 20px;
+            background: white;
+            text-align: center;
+            box-shadow: 0 20px 70px rgba(30, 20, 70, 0.3);
+            animation: modalAppear 0.2s ease-out;
+        }
+
+        .confirm-icon {
+            display: flex;
+            width: 55px;
+            height: 55px;
+            margin: 0 auto 17px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #ffe6eb;
+            color: #c62e4c;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .confirm-box h2 {
+            color: #292344;
+        }
+
+        .confirm-box p {
+            color: #77718f;
+            line-height: 1.6;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .modal-actions button {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 9px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .cancel-btn {
+            background: #eee8ff;
+            color: #49328f;
+        }
+
+        .confirm-delete-btn {
+            background: #d9435f;
+            color: white;
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 15px;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pagination {
+                gap: 6px;
+            }
+
+            .pagination a,
+            .pagination span {
+                padding: 8px 10px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="topbar">
+
+        <div>
+            <h1>Sleeply Admin Dashboard</h1>
+            <p class="subtitle">
+                Manage sleep records for all registered users.
+            </p>
+        </div>
+
+        <div>
+            <a class="back" href="{% url 'admin_dashboard' %}">
+                ← Admin Dashboard
+            </a>
+
+            <form method="POST" action="{% url 'logout' %}" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="logout">
+                    Log Out
+                </button>
+            </form>
+        </div>
+
+    </div>
+
+
+    <!-- SUCCESS AND ERROR MESSAGES -->
+
+    {% for message in messages %}
+        <div class="message {% if message.tags == 'error' %}error-message{% endif %}">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+
+    <!-- CREATE RECORD -->
+
+    <section class="panel">
+
+        <h2>Create a Sleep Record</h2>
+
+        <p class="subtitle">
+            Choose a user and enter their sleep information.
+        </p>
+
+        <form method="post" action="{% url 'admin_records' %}">
+
+            {% csrf_token %}
+
+            <div class="field">
+
+                <label for="user_id">Record Owner</label>
+
+                <select name="user_id" id="user_id" required>
+
+                    <option value="">
+                        -- Select a registered user --
+                    </option>
+
+                    {% for person in users %}
+                        <option value="{{ person.id }}">
+                            {{ person.username }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="form-grid">
+
+                <div class="field">
+
+                    <label for="{{ form.date.id_for_label }}">
+                        Date
+                    </label>
+
+                    {{ form.date }}
+                    {{ form.date.errors }}
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="{{ form.duration.id_for_label }}">
+                        Duration (hours)
+                    </label>
+
+                    {{ form.duration }}
+                    {{ form.duration.errors }}
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="{{ form.quality.id_for_label }}">
+                        Sleep Quality
+                    </label>
+
+                    {{ form.quality }}
+                    {{ form.quality.errors }}
+
+                </div>
+
+            </div>
+
+            {{ form.non_field_errors }}
+
+            <button class="primary-btn" type="submit">
+                + Create Record
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- ALL USERS' RECORDS -->
+
+    <section class="panel">
+
+        <h2>All Users' Sleep Records</h2>
+
+        <p class="subtitle">
+            View, edit, update, or delete records from this table.
+        </p>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>User</th>
+                        <th>Date</th>
+                        <th>Duration</th>
+                        <th>Quality</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+
+                <tbody>
+
+                    {% for record in records %}
+
+                        <tr>
+
+                            <td>{{ record.id }}</td>
+
+                            <td>
+                                {% if record.user %}
+                                    <span class="username">
+                                        {{ record.user.username }}
+                                    </span>
+                                {% else %}
+                                    Unassigned
+                                {% endif %}
+                            </td>
+
+                            <td>{{ record.date|date:"M d, Y" }}</td>
+
+                            <td>{{ record.duration }} hours</td>
+
+                            <td>{{ record.quality }}</td>
+
+                            <td>
+
+                                <a class="edit-btn"
+                                   href="{% url 'admin_edit_record' record.id %}">
+                                    Edit
+                                </a>
+
+                                <form method="post"
+                                      action="{% url 'admin_delete_record' record.id %}"
+                                      class="delete-form">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit" class="delete-btn">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+                            <td colspan="6" class="empty">
+                                No sleep records have been added yet.
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- PAGINATION CONTROLS -->
+
+        {% if page_obj.paginator.num_pages > 1 %}
+
+            <div class="pagination">
+
+                {% if page_obj.has_previous %}
+
+                    <a href="?page=1">First</a>
+
+                    <a href="?page={{ page_obj.previous_page_number }}">
+                        Previous
+                    </a>
+
+                {% endif %}
+
+
+                <span class="current">
+                    Page {{ page_obj.number }}
+                    of {{ page_obj.paginator.num_pages }}
+                </span>
+
+
+                {% if page_obj.has_next %}
+
+                    <a href="?page={{ page_obj.next_page_number }}">
+                        Next
+                    </a>
+
+                    <a href="?page={{ page_obj.paginator.num_pages }}">
+                        Last
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- PAGINATION INFORMATION -->
+
+        {% if page_obj.paginator.count > 0 %}
+
+            <p class="pagination-info">
+                Showing {{ page_obj.start_index }}
+                - {{ page_obj.end_index }}
+                of {{ page_obj.paginator.count }} sleep records.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+
+<!-- FLOATING DELETE CONFIRMATION -->
+
+<div id="deleteModal" class="modal-overlay" aria-hidden="true">
+
+    <div class="confirm-box"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="confirmTitle">
+
+        <div class="confirm-icon">!</div>
+
+        <h2 id="confirmTitle">Delete Sleep Record?</h2>
+
+        <p>
+            Are you sure you want to delete this record?
+            This action cannot be undone.
+        </p>
+
+        <div class="modal-actions">
+
+            <button type="button"
+                    id="cancelDelete"
+                    class="cancel-btn">
+                Cancel
+            </button>
+
+            <button type="button"
+                    id="confirmDelete"
+                    class="confirm-delete-btn">
+                Yes, Delete
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    const deleteModal = document.getElementById("deleteModal");
+    const cancelDelete = document.getElementById("cancelDelete");
+    const confirmDelete = document.getElementById("confirmDelete");
+
+    let selectedDeleteForm = null;
+
+
+    document.querySelectorAll(".delete-form").forEach(function(form) {
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            selectedDeleteForm = form;
+
+            deleteModal.classList.add("show");
+
+            deleteModal.setAttribute("aria-hidden", "false");
+
+            cancelDelete.focus();
+
+        });
+
+    });
+
+
+    function closeDeleteModal() {
+
+        deleteModal.classList.remove("show");
+
+        deleteModal.setAttribute("aria-hidden", "true");
+
+        selectedDeleteForm = null;
+
+    }
+
+
+    cancelDelete.addEventListener("click", closeDeleteModal);
+
+
+    confirmDelete.addEventListener("click", function() {
+
+        if (selectedDeleteForm) {
+            selectedDeleteForm.submit();
+        }
+
+    });
+
+
+    deleteModal.addEventListener("click", function(event) {
+
+        if (event.target === deleteModal) {
+            closeDeleteModal();
+        }
+
+    });
+
+
+    document.addEventListener("keydown", function(event) {
+
+        if (
+            event.key === "Escape" &&
+            deleteModal.classList.contains("show")
+        ) {
+            closeDeleteModal();
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

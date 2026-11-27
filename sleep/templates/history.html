@@ -1,0 +1,151 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sleeply — Sleep History</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <!-- LOGO -->
+        <a href="{% url 'dashboard' %}" class="logo">
+            <div class="logo-icon">☾</div>
+            <span class="logo-text">sleeply</span>
+        </a>
+
+        <!-- NAVIGATION -->
+        <nav class="nav">
+
+            <a href="{% url 'dashboard' %}">
+                ⌂ <span>Dashboard</span>
+            </a>
+
+            <a href="{% url 'tracking' %}">
+                ◉ <span>Sleep Tracking</span>
+            </a>
+
+            <a href="{% url 'history' %}" class="active">
+                ◷ <span>Sleep History</span>
+            </a>
+
+            <a href="{% url 'insights' %}">
+                ✦ <span>Insights</span>
+            </a>
+
+            <a href="{% url 'tips' %}">
+                ☀ <span>Sleep Tips</span>
+            </a>
+
+            <a href="{% url 'profile' %}">
+                ⚙ <span>Profile</span>
+            </a>
+
+            <a href="{% url 'sleep_records' %}">
+                ◷ <span>Sleep Records</span>
+            </a>
+
+        </nav>
+
+        <!-- LOGOUT -->
+        <div class="sidebar-bottom">
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button type="submit" class="logout">
+                    ↪ <span>Logout</span>
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- PAGE HEADER -->
+        <header class="topbar">
+
+            <div>
+                <h1>Sleep History</h1>
+                <div class="subtitle">
+                    Review your saved sleep records.
+                </div>
+            </div>
+
+            <a href="{% url 'dashboard' %}" class="btn secondary">
+                ← Dashboard
+            </a>
+
+        </header>
+
+        <!-- SLEEP RECORDS -->
+        <section class="card section">
+
+            <div class="row">
+                <div>
+                    <h2>Recent Nights</h2>
+                    <div class="label">
+                        Sleep records retrieved from your database
+                    </div>
+                </div>
+            </div>
+
+            <table class="table">
+
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Duration</th>
+                        <th>Quality</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for record in records %}
+                    <tr>
+                        <td>{{ record.date|date:"d M Y" }}</td>
+                        <td>{{ record.duration }} hours</td>
+                        <td>{{ record.quality }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3">
+                            No sleep records found. Your saved records will appear here.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <span>Sleeply</span>
+            <span>Your better sleep journey starts here.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{% static 'sleep/sleep.js' %}"></script>
+
+</body>
+</html>

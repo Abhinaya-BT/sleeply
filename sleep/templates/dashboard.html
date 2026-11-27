@@ -1,0 +1,376 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sleeply — Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" href="{% static 'dashboard.css' %}?v=3">
+
+    <style>
+        .sleeply-avatar {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #9b8cff, #62d4ff);
+            color: #111;
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .sleeply-dashboard-profile-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 50%;
+        }
+    </style>
+
+</head>
+
+<body class="sleeply-dashboard-page">
+
+<div class="sleeply-dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sleeply-sidebar">
+
+        <!-- LOGO -->
+
+        <a href="{% url 'dashboard' %}" class="sleeply-logo">
+
+            <div class="sleeply-logo-icon">
+                ☾
+            </div>
+
+            <span class="sleeply-logo-text">
+                sleeply
+            </span>
+
+        </a>
+
+        <!-- NAVIGATION -->
+
+        <nav class="sleeply-navigation">
+
+            <a href="{% url 'dashboard' %}" class="sleeply-nav-link active">
+                <span class="nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{% url 'tracking' %}" class="sleeply-nav-link">
+                <span class="nav-icon">◉</span>
+                <span>Sleep Tracking</span>
+            </a>
+
+            <a href="{% url 'history' %}" class="sleeply-nav-link">
+                <span class="nav-icon">◷</span>
+                <span>Sleep History</span>
+            </a>
+
+            <a href="{% url 'insights' %}" class="sleeply-nav-link">
+                <span class="nav-icon">✦</span>
+                <span>Insights</span>
+            </a>
+
+            <a href="{% url 'tips' %}" class="sleeply-nav-link">
+                <span class="nav-icon">☀</span>
+                <span>Sleep Tips</span>
+            </a>
+
+            <a href="{% url 'profile' %}" class="sleeply-nav-link">
+                <span class="nav-icon">⚙</span>
+                <span>Profile</span>
+            </a>
+
+            <a href="{% url 'sleep_records' %}" class="sleeply-nav-link">
+                <span class="nav-icon">◷</span>
+                <span>Sleep Records</span>
+            </a>
+
+        </nav>
+
+        <!-- SIDEBAR BOTTOM -->
+
+        <div class="sleeply-sidebar-bottom">
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button type="submit" class="sleeply-logout">
+                    <span>↪</span>
+                    <span>Logout</span>
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="sleeply-main">
+
+        <!-- TOP HEADER -->
+
+        <header class="sleeply-header">
+
+            <div>
+
+                <p class="sleeply-eyebrow">
+                    YOUR SLEEP SPACE
+                </p>
+
+                <h1>
+                    Welcome back,
+                    <span>{{ user.username }}</span>!
+                </h1>
+
+                <p class="sleeply-header-description">
+                    Here's your personal sleep overview for today.
+                </p>
+
+            </div>
+
+            <!-- USER AVATAR -->
+
+            <div class="sleeply-user">
+
+                <div class="sleeply-avatar">
+
+                    {% if profile.profile_image %}
+
+                        <img
+                            src="{{ profile.profile_image.url }}"
+                            alt="{{ user.username }}'s profile picture"
+                            class="sleeply-dashboard-profile-image"
+                        >
+
+                    {% else %}
+
+                        {{ user.username|first|upper }}
+
+                    {% endif %}
+
+                </div>
+
+                <div class="sleeply-user-info">
+
+                    <strong>
+                        {{ user.username }}
+                    </strong>
+
+                    <span>
+                        Sleeply Member
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- SUMMARY CARDS -->
+
+        <section class="sleeply-summary">
+
+            <!-- SCORE -->
+
+            <div class="sleeply-stat-card">
+
+                <div class="sleeply-stat-top">
+
+                    <div>
+                        <p class="sleeply-stat-label">SLEEP SCORE</p>
+                        <h2>—</h2>
+                    </div>
+
+                    <div class="sleeply-stat-icon purple">✦</div>
+
+                </div>
+
+                <p class="sleeply-stat-description">
+                    No sleep data yet
+                </p>
+
+            </div>
+
+            <!-- DURATION -->
+
+            <div class="sleeply-stat-card">
+
+                <div class="sleeply-stat-top">
+
+                    <div>
+                        <p class="sleeply-stat-label">SLEEP DURATION</p>
+                        <h2>—</h2>
+                    </div>
+
+                    <div class="sleeply-stat-icon blue">◷</div>
+
+                </div>
+
+                <p class="sleeply-stat-description">
+                    Hours tracked
+                </p>
+
+            </div>
+
+            <!-- QUALITY -->
+
+            <div class="sleeply-stat-card">
+
+                <div class="sleeply-stat-top">
+
+                    <div>
+                        <p class="sleeply-stat-label">SLEEP QUALITY</p>
+                        <h2>—</h2>
+                    </div>
+
+                    <div class="sleeply-stat-icon green">✓</div>
+
+                </div>
+
+                <p class="sleeply-stat-description">
+                    No data available yet
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- GET STARTED -->
+
+        <section class="sleeply-hero-card">
+
+            <div class="sleeply-hero-content">
+
+                <div class="sleeply-hero-icon">☾</div>
+
+                <div>
+
+                    <p class="sleeply-card-eyebrow">GET STARTED</p>
+
+                    <h2>Start tracking your sleep</h2>
+
+                    <p>
+                        Record your sleep information and let
+                        Sleeply help you understand your sleep
+                        patterns.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <a href="{% url 'tracking' %}" class="sleeply-primary-button">
+                Start Tracking
+                <span>→</span>
+            </a>
+
+        </section>
+
+        <!-- QUICK ACCESS -->
+
+        <section class="sleeply-section">
+
+            <div class="sleeply-section-heading">
+
+                <div>
+                    <p class="sleeply-card-eyebrow">EXPLORE</p>
+                    <h2>Quick Access</h2>
+                </div>
+
+            </div>
+
+            <div class="sleeply-quick-grid">
+
+                <a href="{% url 'tracking' %}" class="sleeply-quick-card">
+
+                    <div class="quick-icon purple">◉</div>
+
+                    <div>
+                        <h3>Track Sleep</h3>
+                        <p>Record your latest sleep.</p>
+                    </div>
+
+                    <span class="quick-arrow">→</span>
+
+                </a>
+
+                <a href="{% url 'history' %}" class="sleeply-quick-card">
+
+                    <div class="quick-icon blue">◷</div>
+
+                    <div>
+                        <h3>Sleep History</h3>
+                        <p>Review your previous nights.</p>
+                    </div>
+
+                    <span class="quick-arrow">→</span>
+
+                </a>
+
+                <a href="{% url 'insights' %}" class="sleeply-quick-card">
+
+                    <div class="quick-icon green">✦</div>
+
+                    <div>
+                        <h3>Insights</h3>
+                        <p>Understand your sleep patterns.</p>
+                    </div>
+
+                    <span class="quick-arrow">→</span>
+
+                </a>
+
+                <a href="{% url 'tips' %}" class="sleeply-quick-card">
+
+                    <div class="quick-icon orange">☀</div>
+
+                    <div>
+                        <h3>Sleep Tips</h3>
+                        <p>Discover healthier sleep habits.</p>
+                    </div>
+
+                    <span class="quick-arrow">→</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer class="sleeply-footer">
+
+            <span>Sleeply</span>
+
+            <span>
+                Your better sleep journey starts here.
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

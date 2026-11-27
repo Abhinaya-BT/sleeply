@@ -1,0 +1,528 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    {% load static %}
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sleeply — Sleep Tracking</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+</head>
+
+<body>
+
+<div class="app">
+
+
+<aside class="sidebar">
+
+    <a href="{% url 'dashboard' %}"
+       class="logo">
+
+        <div class="logo-icon">☾</div>
+
+        <span class="logo-text">
+            sleeply
+        </span>
+
+    </a>
+
+
+    <nav class="nav">
+
+        <a href="{% url 'dashboard' %}">
+            ⌂ <span>Dashboard</span>
+        </a>
+
+        <a href="{% url 'tracking' %}"
+           class="active">
+
+            ◉ <span>Sleep Tracking</span>
+
+        </a>
+
+        <a href="{% url 'history' %}">
+            ◷ <span>Sleep History</span>
+        </a>
+
+        <a href="{% url 'insights' %}">
+            ✦ <span>Insights</span>
+        </a>
+
+        <a href="{% url 'tips' %}">
+            ☀ <span>Sleep Tips</span>
+        </a>
+
+        <a href="{% url 'profile' %}">
+            ⚙ <span>Profile</span>
+        </a>
+
+    </nav>
+
+
+    <div class="side-bottom">
+
+        <div class="label">
+            Tracking status
+        </div>
+
+        <strong class="good">
+            ● Connected
+        </strong>
+
+        <div class="label">
+            Last synced 8 min ago
+        </div>
+
+    </div>
+
+</aside>
+
+
+<main class="main">
+
+
+<header class="topbar">
+
+    <div>
+
+        <h1>
+            Sleep Tracking
+        </h1>
+
+        <div class="subtitle">
+            Automatic sleep monitoring and data connection.
+        </div>
+
+    </div>
+
+</header>
+
+
+<section class="grid two">
+
+
+<div class="card">
+
+    <div class="row">
+
+        <div>
+
+            <h2>
+                Tracking Connection
+            </h2>
+
+            <div class="label">
+                Your health data source
+            </div>
+
+        </div>
+
+        <span class="tag">
+            ● Connected
+        </span>
+
+    </div>
+
+
+    <div class="list">
+
+
+        <div class="list-item">
+
+            <div class="row">
+
+                <strong>
+                    Health data
+                </strong>
+
+                <span class="good">
+                    Connected
+                </span>
+
+            </div>
+
+            <div class="label">
+                Sleep data permission enabled
+            </div>
+
+        </div>
+
+
+        <div class="list-item">
+
+            <div class="row">
+
+                <strong>
+                    Last synchronization
+                </strong>
+
+                <span>
+                    8 min ago
+                </span>
+
+            </div>
+
+            <div class="label">
+                Next sync will happen automatically
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <a href="{% url 'profile' %}"
+       class="btn secondary"
+       style="margin-top:16px">
+
+        Manage Connection
+
+    </a>
+
+</div>
+
+
+<div class="card">
+
+    <h2>
+        Tonight
+    </h2>
+
+    <p class="muted">
+
+        Sleeply is ready to track
+        your next sleep session.
+
+    </p>
+
+
+    <div style="
+        font-size:62px;
+        text-align:center;
+        margin:24px;
+    ">
+
+        🌙
+
+    </div>
+
+
+    <div class="label"
+         style="text-align:center">
+
+        Tracking will run automatically
+
+    </div>
+
+</div>
+
+
+</section>
+
+
+<section class="card section">
+
+    <h2>
+        Optional Lifestyle Check-in
+    </h2>
+
+    <p class="muted">
+
+        Some details cannot be reliably detected
+        automatically, so you can add them here.
+
+    </p>
+
+
+    <form id="trackingForm">
+
+        <div class="form-grid"
+             style="margin-top:18px">
+
+
+            <!-- STRESS -->
+
+            <div class="field">
+
+                <label for="stress">
+                    Stress today
+                </label>
+
+                <select id="stress">
+
+                    <option value="">
+                        Select level
+                    </option>
+
+                    <option value="low">
+                        Low
+                    </option>
+
+                    <option value="medium">
+                        Medium
+                    </option>
+
+                    <option value="high">
+                        High
+                    </option>
+
+                </select>
+
+
+                <div
+                    class="error-message"
+                    id="stressError">
+                </div>
+
+            </div>
+
+
+            <!-- CAFFEINE -->
+
+            <div class="field">
+
+                <label for="caffeine">
+                    Caffeine
+                </label>
+
+                <select id="caffeine">
+
+                    <option value="">
+                        Select amount
+                    </option>
+
+                    <option value="none">
+                        None
+                    </option>
+
+                    <option value="one">
+                        1 cup
+                    </option>
+
+                    <option value="two">
+                        2+ cups
+                    </option>
+
+                </select>
+
+
+                <div
+                    class="error-message"
+                    id="caffeineError">
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="btn primary"
+            style="margin-top:18px">
+
+            Save Check-in
+
+        </button>
+
+
+        <div
+            class="success-message"
+            id="trackingSuccess">
+
+            Lifestyle information saved successfully!
+
+        </div>
+
+    </form>
+
+</section>
+
+
+    <div class="grid three"
+         style="margin-top:15px">
+
+
+        <div class="list-item">
+
+            <strong>
+                🛏 Sleep Duration
+            </strong>
+
+            <p class="muted">
+                Time spent asleep.
+            </p>
+
+        </div>
+
+
+        <div class="list-item">
+
+            <strong>
+                🕰 Sleep Timing
+            </strong>
+
+            <p class="muted">
+                Bedtime and wake-up patterns.
+            </p>
+
+        </div>
+
+
+        <div class="list-item">
+
+            <strong>
+                🔄 Sleep Stages
+            </strong>
+
+            <p class="muted">
+                Available when supported
+                by the connected source.
+            </p>
+
+        </div>
+
+
+        <div class="list-item">
+
+            <strong>
+                ❤️ Heart Rate
+            </strong>
+
+            <p class="muted">
+                Available when provided
+                by the health source.
+            </p>
+
+        </div>
+
+
+        <div class="list-item">
+
+            <strong>
+                🏃 Activity
+            </strong>
+
+            <p class="muted">
+                Movement and activity information.
+            </p>
+
+        </div>
+
+
+        <div class="list-item">
+
+            <strong>
+                📈 Trends
+            </strong>
+
+            <p class="muted">
+                Changes in your sleep over time.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<section class="card section">
+
+    <h2>
+        Optional Lifestyle Check-in
+    </h2>
+
+    <p class="muted">
+
+        Some details cannot be reliably detected
+        automatically, so you can add them here.
+
+    </p>
+
+
+    <div class="form-grid"
+         style="margin-top:18px">
+
+
+        <div class="field">
+
+            <label>
+                Stress today
+            </label>
+
+            <select>
+
+                <option>
+                    Select level
+                </option>
+
+                <option>
+                    Low
+                </option>
+
+                <option>
+                    Medium
+                </option>
+
+                <option>
+                    High
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="field">
+
+            <label>
+                Caffeine
+            </label>
+
+            <select>
+
+                <option>
+                    Select amount
+                </option>
+
+                <option>
+                    None
+                </option>
+
+                <option>
+                    1 cup
+                </option>
+
+                <option>
+                    2+ cups
+                </option>
+
+            </select>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+</main>
+
+</div>
+
+</body>
+
+</html>

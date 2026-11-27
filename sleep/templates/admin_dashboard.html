@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleeply | Admin Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f1ff;
+            color: #292344;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding: 20px 6%;
+            background: white;
+            box-shadow: 0 3px 15px #2923440d;
+        }
+
+        .brand {
+            color: #5b3cc4;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .navbar a {
+            color: #49328f;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .logout {
+            padding: 11px 17px;
+            border: none;
+            border-radius: 9px;
+            background: #5b3cc4;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 45px auto;
+            padding: 0 24px;
+        }
+
+        .welcome {
+            padding: 38px;
+            border-radius: 22px;
+            color: white;
+            background: linear-gradient(120deg, #5b3cc4, #9176ee);
+            box-shadow: 0 12px 30px #5b3cc426;
+        }
+
+        .welcome h1 {
+            margin-top: 0;
+            font-size: 34px;
+        }
+
+        .welcome p {
+            line-height: 1.7;
+            color: #f0ebff;
+        }
+
+        .section-title {
+            margin: 35px 0 18px;
+            color: #49328f;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .stat-card {
+            padding: 25px;
+            border-radius: 17px;
+            background: white;
+            box-shadow: 0 5px 20px #2923440d;
+        }
+
+        .stat-card p {
+            margin-bottom: 8px;
+            color: #77718f;
+        }
+
+        .stat-card h2 {
+            margin: 0;
+            color: #5b3cc4;
+            font-size: 34px;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            margin-top: 22px;
+        }
+
+        .action-card {
+            padding: 28px;
+            border: 1px solid #eee8fa;
+            border-radius: 17px;
+            background: white;
+        }
+
+        .action-card h3 {
+            margin-top: 0;
+            color: #49328f;
+        }
+
+        .action-card p {
+            min-height: 48px;
+            color: #77718f;
+            line-height: 1.6;
+        }
+
+        .action-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 13px 18px;
+            border-radius: 9px;
+            background: #5b3cc4;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .secondary-btn {
+            background: #eee8ff;
+            color: #49328f;
+        }
+
+        footer {
+            padding: 25px;
+            text-align: center;
+            color: #77718f;
+        }
+
+        @media (max-width: 650px) {
+            .stats, .actions {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+
+            .welcome h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="brand">Sleeply Admin</div>
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="logout">Log Out</button>
+    </form>
+</nav>
+
+<main class="container">
+
+    <section class="welcome">
+        <h1>Welcome to your Admin Dashboard!</h1>
+        <p>
+            Manage Sleeply, monitor registered accounts, and oversee
+            sleep records from one central place.
+        </p>
+    </section>
+
+    <h2 class="section-title">System Overview</h2>
+
+    <section class="stats">
+        <div class="stat-card">
+            <p>Registered Non-Staff Users</p>
+            <h2>{{ total_users }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Sleep Records</p>
+            <h2>{{ total_records }}</h2>
+        </div>
+    </section>
+
+    <h2 class="section-title">Admin Controls</h2>
+
+    <section class="actions">
+        <div class="action-card">
+            <h3>User Sleep Records</h3>
+            <p>
+                View all users' sleep records, create new records,
+                edit existing details, and delete records.
+            </p>
+
+            <a class="action-btn" href="{% url 'admin_records' %}">
+                View User Records →
+            </a>
+        </div>
+
+        <div class="action-card">
+            <h3>Django Administration</h3>
+            <p>
+                Open Django's built-in administration site to manage
+                registered accounts and other registered models.
+            </p>
+
+            <a class="action-btn secondary-btn" href="/admin/">
+                Open Django Admin →
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    Sleeply · Admin Control Centre
+</footer>
+
+</body>
+</html>

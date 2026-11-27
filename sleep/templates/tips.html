@@ -1,0 +1,161 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sleeply — Sleep Tips</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="{% url 'dashboard' %}" class="logo">
+            <div class="logo-icon">☾</div>
+            <span class="logo-text">sleeply</span>
+        </a>
+
+        <!-- NAVIGATION -->
+        <nav class="nav">
+
+            <a href="{% url 'dashboard' %}">
+                ⌂ <span>Dashboard</span>
+            </a>
+
+            <a href="{% url 'tracking' %}">
+                ◉ <span>Sleep Tracking</span>
+            </a>
+
+            <a href="{% url 'history' %}">
+                ◷ <span>Sleep History</span>
+            </a>
+
+            <a href="{% url 'insights' %}">
+                ✦ <span>Insights</span>
+            </a>
+
+            <a href="{% url 'tips' %}" class="active">
+                ☀ <span>Sleep Tips</span>
+            </a>
+
+            <a href="{% url 'profile' %}">
+                ⚙ <span>Profile</span>
+            </a>
+
+            <a href="{% url 'sleep_records' %}">
+                ◷ <span>Sleep Records</span>
+            </a>
+
+        </nav>
+
+        <!-- LOGOUT -->
+        <div class="sidebar-bottom">
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button type="submit" class="logout">
+                    ↪ <span>Logout</span>
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- PAGE HEADER -->
+        <header class="topbar">
+            <div>
+                <h1>Sleep Tips</h1>
+                <div class="subtitle">
+                    Simple habits for a healthier sleep routine.
+                </div>
+            </div>
+        </header>
+
+        <!-- SLEEP TIPS -->
+        <section class="grid three">
+
+            <article class="card">
+                <div class="tip-icon">🌙</div>
+                <h2>Keep a Consistent Schedule</h2>
+                <p class="muted">
+                    Try to keep your bedtime and wake-up time
+                    reasonably consistent.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="tip-icon">📱</div>
+                <h2>Create a Screen-Free Wind-Down</h2>
+                <p class="muted">
+                    Give yourself quiet time before bed instead
+                    of continuously using bright screens.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="tip-icon">☕</div>
+                <h2>Watch Late Caffeine</h2>
+                <p class="muted">
+                    If caffeine affects your sleep, consider
+                    avoiding it later in the day.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="tip-icon">🛏️</div>
+                <h2>Make Your Room Comfortable</h2>
+                <p class="muted">
+                    A dark, quiet and comfortable environment
+                    can support a bedtime routine.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="tip-icon">🏃</div>
+                <h2>Stay Active During the Day</h2>
+                <p class="muted">
+                    Regular daytime activity can be part of
+                    a healthy routine.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="tip-icon">🧘</div>
+                <h2>Wind Down Gradually</h2>
+                <p class="muted">
+                    Use relaxing activities to transition
+                    from daytime to bedtime.
+                </p>
+            </article>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <span>Sleeply</span>
+            <span>Your better sleep journey starts here.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{% static 'sleep/sleep.js' %}"></script>
+
+</body>
+</html>

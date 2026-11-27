@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+{% load static %}
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sleeply — Home</title>
+
+    <link rel="stylesheet"
+          href="{% static 'style.css' %}">
+
+</head>
+
+
+<body>
+
+
+<div class="login-page">
+
+    <div class="card login-card">
+
+
+        <!-- LOGO -->
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                ☾
+            </div>
+
+            <span>
+                sleeply
+            </span>
+
+        </div>
+
+
+        <!-- HEADING -->
+
+        <h1>
+            Sleep better. Live better.
+        </h1>
+
+
+        <p>
+            Understand your sleep.
+            Improve your everyday life.
+        </p>
+
+
+        <br>
+
+
+        <!-- LOGIN BUTTON -->
+
+        <a href="{% url 'login' %}"
+           class="btn primary">
+
+            Login
+
+        </a>
+
+
+        <br>
+        <br>
+
+
+        <!-- REGISTER BUTTON -->
+
+        <a href="{% url 'signup' %}"
+           class="btn primary">
+
+            Register
+
+        </a>
+
+
+        <p class="footer-note">
+
+            Your sleep journey starts here.
+
+        </p>
+
+
+    </div>
+
+</div>
+
+
+</body>
+
+</html>

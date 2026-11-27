@@ -1,0 +1,459 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleeply — Profile</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+    <style>
+        /* PROFILE HEADING AND AVATAR */
+
+        .profile-heading-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .profile-avatar-frame {
+            width: 78px;
+            height: 78px;
+            min-width: 78px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #9b8cff, #62d4ff);
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-avatar-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 50%;
+        }
+
+        .profile-avatar-initial {
+            font-size: 28px;
+            font-weight: 800;
+            color: #111;
+            line-height: 1;
+        }
+
+        /* PROFILE IMAGE UPLOAD */
+
+        .profile-upload-section {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .profile-upload-section input[type="file"] {
+            display: block;
+            margin: 14px 0;
+            max-width: 100%;
+        }
+
+        .profile-upload-section button,
+        .remove-picture-button {
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .profile-error {
+            color: #ff7777;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .profile-message {
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+        }
+
+        .profile-message.success {
+            background: #e8f7ed;
+            color: #237a43;
+        }
+
+        .profile-message.error {
+            background: #fdecec;
+            color: #b42318;
+        }
+
+        .remove-picture-button {
+            background: transparent;
+            border: 1px solid #d9534f;
+            color: #d9534f;
+            padding: 9px 14px;
+            border-radius: 7px;
+        }
+
+        .remove-picture-button:hover {
+            background: rgba(217, 83, 79, 0.1);
+        }
+
+        @media (max-width: 600px) {
+            .profile-avatar-frame {
+                width: 65px;
+                height: 65px;
+                min-width: 65px;
+            }
+
+            .profile-avatar-initial {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <a href="{% url 'dashboard' %}" class="logo">
+            <div class="logo-icon">☾</div>
+            <span class="logo-text">sleeply</span>
+        </a>
+
+        <nav class="nav">
+
+            <a href="{% url 'dashboard' %}">
+                ⌂
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{% url 'tracking' %}">
+                ◉
+                <span>Sleep Tracking</span>
+            </a>
+
+            <a href="{% url 'history' %}">
+                ◷
+                <span>Sleep History</span>
+            </a>
+
+            <a href="{% url 'insights' %}">
+                ✦
+                <span>Insights</span>
+            </a>
+
+            <a href="{% url 'tips' %}">
+                ☀
+                <span>Sleep Tips</span>
+            </a>
+
+            <a href="{% url 'profile' %}" class="active">
+                ⚙
+                <span>Profile</span>
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <!-- PAGE HEADER -->
+
+        <header class="profile-content">
+
+            <div>
+                <h1>Profile & Settings</h1>
+
+                <div class="subtitle">
+                    Manage your Sleeply account and tracking preferences.
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- DJANGO MESSAGES -->
+
+        {% if messages %}
+            {% for message in messages %}
+
+                <div class="profile-message {{ message.tags }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+        {% endif %}
+
+
+        <!-- PROFILE + PRIVACY -->
+
+        <section class="grid two profile-content">
+
+            <!-- PROFILE CARD -->
+
+            <div class="card">
+
+                <div class="profile-heading-row">
+
+                    <div>
+                        <h2>Your Profile</h2>
+
+                        <div class="label">
+                            Personal information
+                        </div>
+                    </div>
+
+                    <div class="profile-avatar-frame">
+
+                        {% if profile.profile_image %}
+
+                            <img
+                                src="{{ profile.profile_image.url }}"
+                                alt="{{ user.username }}'s profile picture"
+                                class="profile-avatar-image"
+                            >
+
+                        {% else %}
+
+                            <span class="profile-avatar-initial">
+                                {{ user.username|first|upper }}
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- USER DETAILS -->
+
+                <div class="form-grid" style="margin-top:20px;">
+
+                    <div class="field">
+
+                        <label>Name</label>
+
+                        <input
+                            type="text"
+                            value="{{ user.username }}"
+                            readonly
+                        >
+
+                    </div>
+
+                    <div class="field">
+
+                        <label>Email</label>
+
+                        <input
+                            type="email"
+                            value="{{ user.email }}"
+                            readonly
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROFILE IMAGE UPLOAD -->
+
+                <div class="profile-upload-section">
+
+                    <h3>Manage Profile Picture</h3>
+
+                    <p class="muted">
+                        Upload or change your profile picture.
+                        Accepted formats: JPG, JPEG, PNG and WEBP.
+                        Maximum size: 5 MB.
+                    </p>
+
+                    <form
+                        method="POST"
+                        enctype="multipart/form-data"
+                    >
+
+                        {% csrf_token %}
+
+                        <div class="field">
+
+                            <label for="{{ form.profile_image.id_for_label }}">
+                                Choose Profile Picture
+                            </label>
+
+                            {{ form.profile_image }}
+
+                            {% if form.profile_image.errors %}
+
+                                <div class="profile-error">
+                                    {{ form.profile_image.errors }}
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+                        {% if form.non_field_errors %}
+
+                            <div class="profile-error">
+                                {{ form.non_field_errors }}
+                            </div>
+
+                        {% endif %}
+
+                        <button type="submit" class="btn primary">
+                            Save Profile Picture
+                        </button>
+
+                    </form>
+
+
+                    <!-- REMOVE PROFILE PICTURE -->
+
+                    {% if profile.profile_image %}
+
+                        <form method="POST">
+
+                            {% csrf_token %}
+
+                            <input
+                                type="hidden"
+                                name="action"
+                                value="remove_picture"
+                            >
+
+                            <button
+                                type="submit"
+                                class="remove-picture-button"
+                            >
+                                Remove Profile Picture
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- TRACKING & PRIVACY CARD -->
+
+            <div class="card">
+
+                <h2>Tracking & Privacy</h2>
+
+                <div class="list">
+
+                    <div class="list-item">
+
+                        <div class="row">
+                            <strong>Health Data Access</strong>
+                            <span class="good">Connected</span>
+                        </div>
+
+                        <p class="muted">
+                            Manage what sleep/activity data
+                            Sleeply can receive.
+                        </p>
+
+                    </div>
+
+
+                    <div class="list-item">
+
+                        <div class="row">
+                            <strong>Automatic Sync</strong>
+                            <span class="tag">ON</span>
+                        </div>
+
+                        <p class="muted">
+                            Keep sleep records synchronized
+                            automatically.
+                        </p>
+
+                    </div>
+
+
+                    <div class="list-item">
+
+                        <div class="row">
+                            <strong>Notifications</strong>
+                            <span class="tag">ON</span>
+                        </div>
+
+                        <p class="muted">
+                            Receive sleep reminders and
+                            morning summaries.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SLEEP GOAL -->
+
+        <section class="card section">
+
+            <h2>Sleep Goal</h2>
+
+            <div class="row" style="margin-top:18px;">
+
+                <div>
+
+                    <div class="big">
+                        8 hours
+                    </div>
+
+                    <div class="label">
+                        Current weekly average: 7h 18m
+                    </div>
+
+                </div>
+
+
+                <div style="width:45%;">
+
+                    <div class="progress">
+                        <i style="width:91%;"></i>
+                    </div>
+
+                    <div class="label" style="margin-top:7px;">
+                        91% of goal
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

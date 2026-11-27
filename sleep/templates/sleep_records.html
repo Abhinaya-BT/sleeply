@@ -1,0 +1,358 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sleeply | My Sleep Records</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 16px;
+            font-family: Arial, sans-serif;
+            background: #f4f1ff;
+            color: #292344;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .panel {
+            background: white;
+            padding: 24px;
+            margin: 20px 0;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px #29234412;
+        }
+
+        h1, h2 {
+            color: #5b3cc4;
+        }
+
+        label {
+            display: block;
+            margin-top: 14px;
+            font-weight: bold;
+        }
+
+        input, select {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 12px;
+            margin-top: 6px;
+            border: 1px solid #d8d1eb;
+            border-radius: 8px;
+        }
+
+        button, .edit {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 10px 14px;
+            border: 0;
+            border-radius: 8px;
+            background: #6746d3;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover, .edit:hover {
+            background: #5132b5;
+        }
+
+        .delete {
+            background: #c03955;
+        }
+
+        .delete:hover {
+            background: #a52c45;
+        }
+
+        .record {
+            border-top: 1px solid #eee8fa;
+            padding: 16px 0;
+        }
+
+        .message {
+            color: #27834b;
+        }
+
+        .errorlist {
+            color: #c03955;
+        }
+
+        .back {
+            color: #5b3cc4;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        /* PAGINATION STYLING */
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee8fa;
+        }
+
+        .pagination a,
+        .pagination span {
+            display: inline-block;
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .pagination a {
+            background: #6746d3;
+            color: white;
+        }
+
+        .pagination a:hover {
+            background: #5132b5;
+        }
+
+        .pagination .current {
+            background: #eee8ff;
+            color: #5b3cc4;
+            font-weight: bold;
+        }
+
+        .pagination-info {
+            text-align: center;
+            color: #77718e;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        .empty-message {
+            color: #77718e;
+            padding: 15px 0;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+
+            .pagination {
+                gap: 6px;
+            }
+
+            .pagination a,
+            .pagination span {
+                padding: 8px 10px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a class="back" href="{% url 'dashboard' %}">
+        ← Back to Dashboard
+    </a>
+
+    <h1>My Sleep Records</h1>
+
+    <p>
+        Welcome, {{ request.user.username }}.
+        Manage your personal sleep history.
+    </p>
+
+    {% for message in messages %}
+        <p class="message">{{ message }}</p>
+    {% endfor %}
+
+
+    <!-- ADD SLEEP RECORD FORM -->
+
+    <section class="panel">
+
+        <h2>Add a sleep record</h2>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            <label for="{{ form.date.id_for_label }}">
+                Date
+            </label>
+
+            {{ form.date }}
+            {{ form.date.errors }}
+
+
+            <label for="{{ form.duration.id_for_label }}">
+                Sleep duration (hours)
+            </label>
+
+            {{ form.duration }}
+            {{ form.duration.errors }}
+
+
+            <label for="{{ form.quality.id_for_label }}">
+                Sleep quality
+            </label>
+
+            {{ form.quality }}
+            {{ form.quality.errors }}
+
+
+            <button type="submit">
+                Add Record
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- DISPLAY SLEEP RECORDS -->
+
+    <section class="panel">
+
+        <h2>Your saved records</h2>
+
+        {% for record in records %}
+
+            <div class="record">
+
+                <strong>{{ record.date }}</strong>
+
+                <p>
+                    Duration: {{ record.duration }} hours
+                </p>
+
+                <p>
+                    Quality: {{ record.quality }}
+                </p>
+
+
+                <!-- EDIT BUTTON -->
+
+                <a class="edit"
+                   href="{% url 'edit_sleep_record' record.id %}">
+                    Edit
+                </a>
+
+
+                <!-- DELETE BUTTON -->
+
+                <form method="post"
+                      action="{% url 'delete_sleep_record' record.id %}"
+                      onsubmit="return confirm('Delete this sleep record?');">
+
+                    {% csrf_token %}
+
+                    <button class="delete" type="submit">
+                        Delete
+                    </button>
+
+                </form>
+
+            </div>
+
+        {% empty %}
+
+            <p class="empty-message">
+                You haven't added any sleep records yet.
+            </p>
+
+        {% endfor %}
+
+
+        <!-- PAGINATION CONTROLS -->
+
+        {% if page_obj.paginator.num_pages > 1 %}
+
+            <div class="pagination">
+
+                {% if page_obj.has_previous %}
+
+                    <a href="?page=1">First</a>
+
+                    <a href="?page={{ page_obj.previous_page_number }}">
+                        Previous
+                    </a>
+
+                {% endif %}
+
+
+                <span class="current">
+                    Page {{ page_obj.number }}
+                    of {{ page_obj.paginator.num_pages }}
+                </span>
+
+
+                {% if page_obj.has_next %}
+
+                    <a href="?page={{ page_obj.next_page_number }}">
+                        Next
+                    </a>
+
+                    <a href="?page={{ page_obj.paginator.num_pages }}">
+                        Last
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- PAGINATION INFORMATION -->
+
+        {% if page_obj.paginator.count > 0 %}
+
+            <p class="pagination-info">
+
+                Showing
+                {{ page_obj.start_index }}
+                -
+                {{ page_obj.end_index }}
+
+                of
+                {{ page_obj.paginator.count }}
+                sleep records.
+
+            </p>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+</body>
+</html>
