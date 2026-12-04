@@ -16,6 +16,7 @@ from sleep.views import (
     profile,
     tips,
     sleep_records,
+    sync_sleep,
     edit_sleep_record,
     delete_sleep_record,
     admin_dashboard,
@@ -42,6 +43,9 @@ urlpatterns = [
     path("insights/", insights, name="insights"),
     path("profile/", profile, name="profile"),
     path("tips/", tips, name="tips"),
+
+    # Automatic tracking (called by the mobile app)
+    path("api/sleep/sync/", sync_sleep, name="sync_sleep"),
 
     # Sleep records
     path("sleep-records/", sleep_records, name="sleep_records"),

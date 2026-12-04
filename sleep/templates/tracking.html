@@ -73,12 +73,12 @@
             Tracking status
         </div>
 
-        <strong class="good">
-            ● Connected
+        <strong class="warning" id="sidebarStatus">
+            ● Not connected
         </strong>
 
-        <div class="label">
-            Last synced 8 min ago
+        <div class="label" id="sidebarSync">
+            {% if last_auto %}Last night recorded: {{ last_auto.date|date:"j M" }}{% else %}No automatic nights yet{% endif %}
         </div>
 
     </div>
@@ -125,8 +125,8 @@
 
         </div>
 
-        <span class="tag">
-            ● Connected
+        <span class="tag" id="trackingTag">
+            ● Not connected
         </span>
 
     </div>
@@ -140,17 +140,18 @@
             <div class="row">
 
                 <strong>
-                    Health data
+                    Phone activity access
                 </strong>
 
-                <span class="good">
-                    Connected
+                <span class="warning" id="permStatus">
+                    Not enabled
                 </span>
 
             </div>
 
-            <div class="label">
-                Sleep data permission enabled
+            <div class="label" id="permHint">
+                Lets Sleeply see when your screen is off overnight
+                (it never reads which apps you use)
             </div>
 
         </div>
@@ -161,17 +162,17 @@
             <div class="row">
 
                 <strong>
-                    Last synchronization
+                    Last recorded night
                 </strong>
 
-                <span>
-                    8 min ago
+                <span id="lastNight">
+                    {% if last_auto %}{{ last_auto.date|date:"j M" }} · {{ last_auto.duration }} h{% else %}None yet{% endif %}
                 </span>
 
             </div>
 
             <div class="label">
-                Next sync will happen automatically
+                New nights are added automatically when you open the app
             </div>
 
         </div>
@@ -180,13 +181,14 @@
     </div>
 
 
-    <a href="{% url 'profile' %}"
-       class="btn secondary"
-       style="margin-top:16px">
+    <button type="button"
+            id="enableTracking"
+            class="btn secondary"
+            style="margin-top:16px">
 
-        Manage Connection
+        Enable automatic tracking
 
-    </a>
+    </button>
 
 </div>
 
@@ -217,6 +219,7 @@
 
 
     <div class="label"
+         id="tonightLabel"
          style="text-align:center">
 
         Tracking will run automatically
@@ -522,6 +525,9 @@
 </main>
 
 </div>
+
+{% load static %}
+<script src="{% static 'sleep/autotrack.js' %}"></script>
 
 </body>
 

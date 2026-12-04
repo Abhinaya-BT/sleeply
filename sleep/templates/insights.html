@@ -91,15 +91,12 @@
 <section class="card hero">
 
     <h2>
-        Your sleep pattern is becoming more consistent.
+        {{ report.headline }}
     </h2>
 
     <p>
 
-        Over the last 7 nights, your average sleep
-        duration increased while your bedtime varied
-        less. Keep monitoring the pattern over the
-        next few weeks.
+        {{ report.summary }}
 
     </p>
 
@@ -121,8 +118,7 @@
 
     <p class="muted">
 
-        Average sleep increased from
-        6h 52m to 7h 18m.
+        {{ report.trend_card }}
 
     </p>
 
@@ -141,8 +137,7 @@
 
     <p class="muted">
 
-        Your bedtime is within a similar
-        range on most nights.
+        {{ report.consistency_card }}
 
     </p>
 
@@ -161,8 +156,7 @@
 
     <p class="muted">
 
-        Lifestyle check-ins can be compared
-        with your sleep records.
+        {{ report.lifestyle_card }}
 
     </p>
 
@@ -181,55 +175,19 @@
 
     <div class="list">
 
-
+        {% for rec in report.recommendations %}
         <div class="list-item">
 
             <strong>
-                🌙 Keep a regular bedtime
+                {{ rec.title }}
             </strong>
 
             <p class="muted">
-
-                Your recent data suggests
-                consistency is improving.
-
+                {{ rec.body }}
             </p>
 
         </div>
-
-
-        <div class="list-item">
-
-            <strong>
-                📵 Review evening screen time
-            </strong>
-
-            <p class="muted">
-
-                Add lifestyle check-ins to help
-                Sleeply identify relationships
-                between habits and sleep.
-
-            </p>
-
-        </div>
-
-
-        <div class="list-item">
-
-            <strong>
-                ☀ Protect your wake-up routine
-            </strong>
-
-            <p class="muted">
-
-                Your wake-up time has remained
-                relatively stable this week.
-
-            </p>
-
-        </div>
-
+        {% endfor %}
 
     </div>
 
@@ -241,6 +199,7 @@
 </div>
 {% load static %}
 <script src="{% static 'sleep/sleep.js' %}"></script>
+<script src="{% static 'sleep/autotrack.js' %}"></script>
 </body>
 
 </html>

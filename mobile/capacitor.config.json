@@ -1,0 +1,9 @@
+{
+  "appId": "app.sleeply.mobile",
+  "appName": "Sleeply",
+  "webDir": "www",
+  "server": {
+    "url": "https://YOUR-SLEEPLY-SITE.onrender.com",
+    "cleartext": false
+  }
+}

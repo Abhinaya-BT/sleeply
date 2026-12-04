@@ -1,0 +1,18 @@
+{
+  "name": "sleeply-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Android app shell for the Sleeply Django website",
+  "scripts": {
+    "sync": "cap sync android",
+    "open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "sleeply-tracker": "file:plugins/sleeply-tracker"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0"
+  }
+}

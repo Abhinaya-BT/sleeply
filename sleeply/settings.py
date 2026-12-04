@@ -1,4 +1,3 @@
-
 """
 Django settings for sleeply project.
 """
@@ -89,9 +88,13 @@ DATABASES = {
     "default": dj_database_url.config(
         default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
         conn_max_age=600,
-        ssl_require=not DEBUG,
     )
 }
+
+# SSL is only for a hosted Postgres database, never for SQLite.
+if "postgres" in DATABASES["default"]["ENGINE"] and not DEBUG:
+    DATABASES["default"].setdefault("OPTIONS", {})["sslmode"] = "require"
+    
 
 
 # PASSWORD VALIDATION

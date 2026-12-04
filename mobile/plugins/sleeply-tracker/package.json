@@ -1,0 +1,15 @@
+{
+  "name": "sleeply-tracker",
+  "version": "1.0.0",
+  "description": "Automatic sleep estimation for the Sleeply app (Android).",
+  "main": "index.js",
+  "files": ["android/src/main/", "android/build.gradle", "index.js"],
+  "capacitor": {
+    "android": {
+      "src": "android"
+    }
+  },
+  "peerDependencies": {
+    "@capacitor/core": ">=8.0.0"
+  }
+}

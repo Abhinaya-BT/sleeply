@@ -32,5 +32,11 @@ class SleepRecord(models.Model):
     duration = models.FloatField()
     quality = models.CharField(max_length=20)
 
+    # Filled in for sleep that the phone recorded automatically.
+    # Records typed in by hand keep source="manual" and no times.
+    source = models.CharField(max_length=10, default="manual")
+    start_time = models.DateTimeField(null=True, blank=True)
+    end_time = models.DateTimeField(null=True, blank=True)
+
     def __str__(self):
         return f"{self.date} - {self.duration} hours"
